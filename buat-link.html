@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pembuat Link Undangan · Penyelenggara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="generator-shell">
+    <div class="section-header">
+      <span class="badge-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+        <span>Khusus Penyelenggara</span>
+      </span>
+      <h1 class="title-blocks" style="margin-top: 12px;">
+        <span class="title-block-word title-block-word--pink">Pembuat</span>
+        <span class="title-block-word title-block-word--mint">Link</span>
+        <span class="title-block-word title-block-word--yellow">Undangan</span>
+      </h1>
+      <p class="section-desc">
+        Tempel daftar tamu (<code>Nama, nomor</code> per baris). Data hanya disimpan di perangkat ini.
+      </p>
+    </div>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <form id="generator-form">
+        <div class="form-group">
+          <label class="form-label" for="base-url-input">Alamat Halaman Undangan</label>
+          <input
+            id="base-url-input"
+            type="url"
+            class="input-field"
+            placeholder="https://contoh-undangan.netlify.app/"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bulk-input">Daftar Tamu (satu baris per tamu: Nama, Nomor WA)</label>
+          <textarea
+            id="bulk-input"
+            rows="5"
+            class="input-field"
+            style="min-height: 128px; resize: vertical;"
+            placeholder="Budi &amp; Keluarga, 081234567890&#10;Ibu Sari, 081298765432&#10;Keluarga Pak Andi, 6281122334455"
+          ></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="submit" class="btn btn--pink btn--icon-start" style="flex: 1 1 200px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Buat Daftar Link</span>
+          </button>
+          <a href="index.html" class="btn btn--ghost" style="flex: 0 1 auto;">Lihat Undangan</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="guest-list-heading">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+          <h2 class="section-title" id="guest-list-heading" style="font-size: 1.375rem;">
+            Daftar Link Tamu (<span id="guest-total">0</span>)
+          </h2>
+          <p class="section-desc" style="margin-top: 2px;">Nomor berawalan 0 otomatis diubah menjadi 62.</p>
+        </div>
+        <button type="button" class="btn btn--danger btn--sm" id="clear-all-btn">Hapus Semua</button>
+      </div>
+
+      <div class="guest-table-list" id="guest-list"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="generator.js"></script>
+</body>
+</html>
