@@ -702,8 +702,8 @@ a {
   position: absolute;
   top: -34px;
   left: -18px;
-  width: 112px;
-  height: 112px;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
   pointer-events: none;
   z-index: 4;
