@@ -7,9 +7,15 @@ window.INVITATION_CONFIG = {
   // Profil Anak
   childNickname: "Athira Ardillah",
   childAge: 6,
-  // Foto profil transparan (tanpa latar), menyatu dengan latar balok
+  // Foto profil transparan (tanpa latar), ditampilkan dalam bingkai oval
   childPhoto: "foto/utama.png",
   childTagline: "Ayo bermain dan merayakan hari spesial bersama di Dunia Balok Ceria!",
+
+  // Ayat Al-Qur'an (Doa untuk Anak)
+  quranVerse: {
+    text: "“Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (kami), dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.”",
+    source: "— QS. Al-Furqan : 74 —"
+  },
 
   // Detail Acara
   eventTitle: "Ulang Tahun ke-6",
@@ -27,13 +33,35 @@ window.INVITATION_CONFIG = {
   afterEventMessage:
     "Acara ulang tahun ke-6 Athira Ardillah sudah selesai. Terima kasih banyak atas doa dan kehadirannya!",
 
+  // Cerita Singkat / Momen Kenangan
+  story: {
+    eyebrow: "Cerita Kecil",
+    title: "Perjalanan Menuju 6 Tahun",
+    photo: "foto/1.jpg",
+    photoCaption: "Tumbuh ceria bersama keluarga",
+    items: [
+      {
+        heading: "Awal yang Bahagia",
+        text: "Kehadiran Athira membawa senyum, tawa, dan warna baru di tengah keluarga kecil kami."
+      },
+      {
+        heading: "Suka Bermain & Belajar",
+        text: "Dari hari ke hari, Athira tumbuh menjadi anak yang aktif, ceria, dan penuh rasa ingin tahu."
+      },
+      {
+        heading: "Kini Berusia 6 Tahun",
+        text: "Dengan penuh rasa syukur, kami mengundang sahabat dan keluarga untuk ikut merayakan momen spesial ini."
+      }
+    ]
+  },
+
   // RSVP via WhatsApp (gunakan format internasional 62..., tanpa + atau 0 di depan)
   rsvpWhatsappNumber: "6281234567890",
 
   // Musik Latar
   musicSources: ["ultah.mpeg"],
 
-  // Galeri (4 foto, masing-masing di folder foto/)
+  // Galeri Kolase (4 foto di folder foto/)
   gallery: [
     { src: "foto/1.jpg", caption: "Momen ceria 1" },
     { src: "foto/2.jpg", caption: "Momen ceria 2" },
@@ -41,7 +69,7 @@ window.INVITATION_CONFIG = {
     { src: "foto/4.jpg", caption: "Momen ceria 4" }
   ],
 
-  // Gambar animasi dari folder referensi/
+  // Gambar karakter Roblox dari folder referensi/
   animationRefs: {
     cover: "referensi/ref-1.png",
     title: "referensi/ref-2.png",

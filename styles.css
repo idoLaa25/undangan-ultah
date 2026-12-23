@@ -1,6 +1,5 @@
 /* ==========================================================================
    Desain Sistem: Dunia Balok Ceria (Light Mode Pastel, Fredoka + Nunito)
-   Mengikuti ui-ux-pro-max & better-ui
    ========================================================================== */
 
 :root {
@@ -33,7 +32,7 @@
   --accent-yellow-deep: #92400e;
   --on-yellow: #451a03;
 
-  /* better-ui: Light mode layered shadow + transparent forced-colors border */
+  /* Layered shadow */
   --shadow-border:
     0px 0px 0px 1px oklch(0 0 0 / 0.06),
     0px 1px 2px -1px oklch(0 0 0 / 0.06),
@@ -44,7 +43,7 @@
     0px 2px 4px 0px oklch(0 0 0 / 0.05);
   --shadow-card:
     0px 0px 0px 1px oklch(0 0 0 / 0.06),
-    0px 10px 24px -6px rgba(124, 58, 237, 0.1);
+    0px 10px 24px -6px rgba(124, 58, 237, 0.12);
 
   --border-input: rgba(82, 67, 107, 0.35);
   --border-divider: rgba(46, 26, 71, 0.1);
@@ -54,13 +53,13 @@
   --font-heading: "Fredoka", ui-rounded, system-ui, -apple-system, sans-serif;
   --font-body: "Nunito", system-ui, -apple-system, sans-serif;
 
-  /* Radius Konsentris (outer = inner + padding) */
+  /* Radius Konsentris */
   --radius-card: 28px;
   --radius-inner: 16px;
   --radius-control: 14px;
   --radius-pill: 9999px;
 
-  --space-section: 48px;
+  --space-section: 52px;
   --space-card: 24px;
 }
 
@@ -187,7 +186,7 @@ a {
 }
 
 /* ==========================================================================
-   SAMPUL (KADO KUBUS)
+   SAMPUL (KARAKTER BESAR DI ATAS CARD + KADO LEDAKAN MERCON)
    ========================================================================== */
 .cover {
   position: relative;
@@ -196,7 +195,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 96px 16px 28px;
   transition: opacity 380ms ease, transform 380ms ease;
 }
 
@@ -205,14 +204,41 @@ a {
 }
 
 .cover-card {
+  position: relative;
   width: 100%;
   max-width: 440px;
   background: var(--bg-surface);
   border: 1px solid transparent;
   box-shadow: var(--shadow-card);
   border-radius: var(--radius-card);
-  padding: 32px 24px;
+  padding: 58px 24px 30px;
   text-align: center;
+  overflow: visible;
+}
+
+/* Karakter Roblox besar menempel di atas tepi card sampul */
+.ref-cover-char {
+  position: absolute;
+  top: -86px;
+  left: 50%;
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 10px 16px rgba(46, 26, 71, 0.2));
+  animation: coverCharFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes coverCharFloat {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px) rotate(2deg);
+  }
 }
 
 .badge-pill {
@@ -228,46 +254,39 @@ a {
   font-weight: 600;
 }
 
-/* Kado Kubus Terbuka + ref-1 melompat keluar */
+/* Kado Kubus + Efek Ledakan Mercon saat dibuka */
 .gift-cube-wrap {
   position: relative;
-  width: 124px;
-  height: 124px;
-  margin: 18px auto 10px;
+  width: 136px;
+  height: 132px;
+  margin: 14px auto 8px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.ref-cover-char {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
-  transform: translate(-50%, 24px) scale(0.4);
-  opacity: 0;
-  pointer-events: none;
+.gift-cube-svg {
+  position: relative;
   z-index: 2;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.cover.is-opening .ref-cover-char {
-  animation: refJumpOut 480ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+.cover.is-opening .gift-cube-svg {
+  animation: giftShakePop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-@keyframes refJumpOut {
+@keyframes giftShakePop {
   0% {
-    opacity: 0;
-    transform: translate(-50%, 24px) scale(0.4);
+    transform: scale(1);
   }
-  65% {
-    opacity: 1;
-    transform: translate(-50%, -32px) scale(1.08);
+  25% {
+    transform: scale(0.92) rotate(-4deg);
+  }
+  55% {
+    transform: scale(1.12) rotate(3deg);
   }
   100% {
-    opacity: 1;
-    transform: translate(-50%, -22px) scale(1);
+    transform: scale(1.04) rotate(0deg);
   }
 }
 
@@ -277,7 +296,77 @@ a {
 }
 
 .cover.is-opening .gift-cube-lid {
-  transform: translateY(-22px) rotate(-14deg);
+  transform: translateY(-28px) rotate(-18deg);
+}
+
+/* Ring & percikan mercon saat kado terbuka */
+.burst-ring {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 4px solid var(--accent-pink-soft);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover.is-opening .burst-ring {
+  animation: burstRing 560ms ease-out forwards;
+}
+
+@keyframes burstRing {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.25);
+    border-color: #f472b6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4.6);
+    border-color: #fde68a;
+  }
+}
+
+.burst-spark {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.burst-spark--1 { background: #f472b6; --dx: -54px; --dy: -48px; }
+.burst-spark--2 { background: #fde68a; --dx: 0px; --dy: -68px; }
+.burst-spark--3 { background: #6ee7b7; --dx: 56px; --dy: -46px; }
+.burst-spark--4 { background: #c4b5fd; --dx: -62px; --dy: -10px; }
+.burst-spark--5 { background: #db2777; --dx: 62px; --dy: -8px; }
+.burst-spark--6 { background: #facc15; --dx: 28px; --dy: -62px; border-radius: 50%; }
+
+.cover.is-opening .burst-spark {
+  animation: sparkFly 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(140deg);
+  }
 }
 
 /* Balok Jatuh Menyusun Judul */
@@ -286,7 +375,7 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin: 10px 0 8px;
+  margin: 8px 0;
 }
 
 .title-block-word {
@@ -331,7 +420,7 @@ a {
 }
 
 .cover-subtitle {
-  margin: 6px 0 22px;
+  margin: 6px 0 20px;
   color: var(--text-secondary);
   font-size: 1rem;
 }
@@ -342,7 +431,7 @@ a {
   box-shadow: var(--shadow-border);
   border-radius: var(--radius-inner);
   padding: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .guest-label {
@@ -365,7 +454,7 @@ a {
 }
 
 /* ==========================================================================
-   TOMBOL (Optical alignment & 44px+ touch targets)
+   TOMBOL
    ========================================================================== */
 .btn {
   display: inline-flex;
@@ -488,6 +577,11 @@ a {
   padding: var(--space-card);
 }
 
+.card--decorated {
+  position: relative;
+  overflow: visible;
+}
+
 .section-header {
   text-align: center;
   margin-bottom: 18px;
@@ -519,168 +613,64 @@ a {
   font-size: 0.96875rem;
 }
 
-/* Profil Anak: Foto Utama Transparan Menyatu Latar Balok */
+/* ==========================================================================
+   1. PROFIL ANAK: BINGKAI OVAL + ORNAMEN KARAKTER BESAR + AYAT AL-QUR'AN
+   ========================================================================== */
 .profile-card {
   text-align: center;
+  padding-top: 32px;
 }
 
-.profile-stage {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 230px;
-  margin: 0 auto 18px;
-  padding: 16px 16px 0;
-  border-radius: var(--radius-inner);
-  background:
-    radial-gradient(circle at 50% 42%, rgba(253, 230, 138, 0.55) 0%, transparent 62%),
-    linear-gradient(180deg, var(--bg-soft-pink) 0%, var(--bg-soft-lavender) 78%, #ddd6fe 78%, #c4b5fd 100%);
-  overflow: hidden;
-}
-
-.profile-photo-cutout {
-  width: 196px;
-  height: 224px;
+.ref-profile-left {
+  position: absolute;
+  top: -34px;
+  left: -18px;
+  width: 112px;
+  height: 112px;
   object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 10px 14px rgba(46, 26, 71, 0.16));
-  transform-origin: center bottom;
-}
-
-.reveal.is-visible .profile-photo-cutout {
-  animation: profileBounce 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@keyframes profileBounce {
-  0% {
-    opacity: 0;
-    transform: translateY(24px) scale(0.88);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-6px) scale(1.03);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Gambar Animasi Referensi (tidak menutupi teks/tombol/wajah) */
-.title-hero-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.ref-title-char {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  flex-shrink: 0;
   pointer-events: none;
-  animation: refSlideIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both, refSway 4s ease-in-out 650ms infinite;
-}
-
-@keyframes refSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  z-index: 4;
+  filter: drop-shadow(0 10px 14px rgba(46, 26, 71, 0.2));
+  animation: refSway 4s ease-in-out infinite;
 }
 
 @keyframes refSway {
   0%,
   100% {
-    transform: rotate(-3deg);
+    transform: rotate(-4deg);
   }
   50% {
-    transform: rotate(3deg);
+    transform: rotate(4deg);
   }
 }
 
-.section-header--with-ref {
+.profile-oval-wrap {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
+  margin: 0 auto 20px;
 }
 
-.ref-countdown-char {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  flex-shrink: 0;
-  pointer-events: none;
-  animation: refBounce 1.8s ease-in-out infinite;
-}
-
-@keyframes refBounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.gallery-section-wrap {
+.profile-oval-frame {
+  width: 210px;
+  height: 270px;
+  border-radius: 999px;
+  padding: 6px;
+  background: linear-gradient(160deg, #fbcfe8, #ddd6fe, #a7f3d0);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.16);
   position: relative;
-}
-
-.ref-gallery-peek {
-  position: absolute;
-  top: 6px;
-  right: -6px;
-  width: 62px;
-  height: 62px;
-  object-fit: contain;
-  pointer-events: none;
   z-index: 2;
-  animation: refPeek 3.4s ease-in-out infinite;
 }
 
-@keyframes refPeek {
-  0%,
-  100% {
-    transform: translateX(10px) rotate(-6deg);
-  }
-  50% {
-    transform: translateX(0px) rotate(2deg);
-  }
-}
-
-.closing-ref-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
-}
-
-.ref-closing-char {
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
-  pointer-events: none;
-  transform-origin: center bottom;
-  animation: refGreetTilt 2.4s ease-in-out infinite;
-}
-
-@keyframes refGreetTilt {
-  0%,
-  100% {
-    transform: rotate(-7deg);
-  }
-  50% {
-    transform: rotate(7deg);
-  }
+.profile-photo-oval {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center 15%;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(253, 230, 138, 0.55) 0%, transparent 65%),
+    linear-gradient(180deg, #fdf2f8 0%, #f3e8ff 100%);
+  border: 4px solid #ffffff;
 }
 
 .age-chip {
@@ -705,7 +695,51 @@ a {
   color: var(--accent-pink);
 }
 
-/* Info Acara */
+/* Ayat Al-Qur'an (Doa untuk Anak) */
+.verse-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px auto 16px;
+  max-width: 240px;
+  color: var(--accent-lavender);
+}
+
+.verse-divider span {
+  flex: 1;
+  height: 1.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--accent-lavender-soft), transparent);
+}
+
+.verse-box {
+  margin: 0;
+  padding: 18px 18px 16px;
+  border-radius: var(--radius-inner);
+  background: linear-gradient(180deg, var(--bg-soft-lavender) 0%, var(--bg-soft-pink) 100%);
+  border: 1px solid rgba(124, 58, 237, 0.14);
+}
+
+.verse-text {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.verse-source {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-lavender);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   2. INFO ACARA
+   ========================================================================== */
 .info-list {
   display: grid;
   gap: 12px;
@@ -770,7 +804,32 @@ a {
   color: var(--text-secondary);
 }
 
-/* Hitung Mundur */
+/* ==========================================================================
+   3. HITUNG MUNDUR + KARAKTER BESAR DI SUDUT CARD
+   ========================================================================== */
+.ref-countdown-char {
+  position: absolute;
+  top: -52px;
+  right: -12px;
+  width: 102px;
+  height: 102px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 8px 14px rgba(46, 26, 71, 0.2));
+  animation: refBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes refBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -785,18 +844,10 @@ a {
   box-shadow: var(--shadow-border);
 }
 
-.countdown-box--pink {
-  background: var(--bg-soft-pink);
-}
-.countdown-box--lavender {
-  background: var(--bg-soft-lavender);
-}
-.countdown-box--mint {
-  background: var(--bg-soft-mint);
-}
-.countdown-box--yellow {
-  background: var(--bg-soft-yellow);
-}
+.countdown-box--pink { background: var(--bg-soft-pink); }
+.countdown-box--lavender { background: var(--bg-soft-lavender); }
+.countdown-box--mint { background: var(--bg-soft-mint); }
+.countdown-box--yellow { background: var(--bg-soft-yellow); }
 
 .countdown-num {
   display: block;
@@ -835,7 +886,183 @@ a {
   color: var(--text-primary);
 }
 
-/* Form & RSVP */
+/* ==========================================================================
+   4. CERITA SINGKAT / MOMEN KENANGAN
+   ========================================================================== */
+.story-card {
+  padding: 20px;
+}
+
+.story-photo-wrap {
+  margin: 0 0 20px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-border);
+  background: var(--bg-soft-lavender);
+}
+
+.story-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.story-timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.story-item {
+  position: relative;
+  padding: 14px 16px 14px 20px;
+  border-radius: var(--radius-inner);
+  background: var(--bg-canvas);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+.story-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 99px;
+  background: var(--accent-pink-soft);
+}
+
+.story-item:nth-child(2)::before {
+  background: var(--accent-lavender-soft);
+}
+
+.story-item:nth-child(3)::before {
+  background: var(--accent-mint);
+}
+
+.story-item-heading {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--accent-pink);
+}
+
+.story-item:nth-child(2) .story-item-heading {
+  color: var(--accent-lavender);
+}
+
+.story-item:nth-child(3) .story-item-heading {
+  color: var(--accent-mint-deep);
+}
+
+.story-item-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   5. GALERI KOLASE (BENTO GRID RAPI & BESAR)
+   ========================================================================== */
+.gallery-section-wrap {
+  position: relative;
+}
+
+.gallery-card {
+  padding: 16px;
+}
+
+.ref-gallery-peek {
+  position: absolute;
+  top: -46px;
+  left: -14px;
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 8px 14px rgba(46, 26, 71, 0.2));
+  animation: refPeek 3.4s ease-in-out infinite;
+}
+
+@keyframes refPeek {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(5px) rotate(3deg);
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  background: var(--bg-soft-lavender);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 420ms ease-out, transform 420ms ease-out;
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+/* Foto pertama dibuat lebar penuh agar tampil seperti kolase */
+.gallery-item:first-child {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+}
+
+.gallery-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  transition: transform 280ms ease;
+}
+
+@media (hover: hover) {
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.gallery-caption-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 8px 12px;
+  background: linear-gradient(transparent, rgba(46, 26, 71, 0.78));
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   6. FORM & RSVP
+   ========================================================================== */
 .form-group {
   margin-bottom: 18px;
 }
@@ -949,7 +1176,9 @@ a {
   font-weight: 700;
 }
 
-/* Mini Game: Ketuk Balok */
+/* ==========================================================================
+   7. MINI GAME: KETUK BALOK
+   ========================================================================== */
 .block-arena {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -975,22 +1204,10 @@ a {
   transform: translateY(3px) scale(0.97);
 }
 
-.tap-block--pink {
-  background: #fbcfe8;
-  color: #831843;
-}
-.tap-block--lavender {
-  background: #ddd6fe;
-  color: #4c1d95;
-}
-.tap-block--mint {
-  background: #a7f3d0;
-  color: #064e3b;
-}
-.tap-block--yellow {
-  background: var(--accent-yellow);
-  color: var(--on-yellow);
-}
+.tap-block--pink { background: #fbcfe8; color: #831843; }
+.tap-block--lavender { background: #ddd6fe; color: #4c1d95; }
+.tap-block--mint { background: #a7f3d0; color: #064e3b; }
+.tap-block--yellow { background: var(--accent-yellow); color: var(--on-yellow); }
 
 .game-score {
   display: inline-flex;
@@ -1005,70 +1222,9 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* Galeri (4 foto, kartu bergaya balok: 2 kolom HP, 4 kolom layar lebar) */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.gallery-item {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-inner);
-  overflow: hidden;
-  border: 1px solid transparent;
-  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12), var(--shadow-border);
-  background: var(--bg-soft-lavender);
-  padding: 0;
-  cursor: pointer;
-  text-align: left;
-  opacity: 0;
-  transform: translateY(16px) scale(0.96);
-  transition: opacity 420ms ease-out, transform 420ms ease-out;
-  transition-delay: var(--stagger-delay, 0ms);
-}
-
-.gallery-item.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  outline: 1px solid var(--image-outline);
-  outline-offset: -1px;
-}
-
-.gallery-placeholder {
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: 0.8125rem;
-}
-
-.gallery-caption-bar {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 8px 10px;
-  background: linear-gradient(transparent, rgba(46, 26, 71, 0.82));
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-/* Lightbox Modal */
+/* ==========================================================================
+   LIGHTBOX MODAL
+   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1154,7 +1310,33 @@ a {
   transform: translateX(2px);
 }
 
-/* Footer */
+/* Footer + Karakter Penutup Besar */
+.closing-ref-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.ref-closing-char {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(46, 26, 71, 0.18));
+  transform-origin: center bottom;
+  animation: refGreetTilt 2.6s ease-in-out infinite;
+}
+
+@keyframes refGreetTilt {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
 .footer {
   text-align: center;
   padding-top: 16px;
@@ -1246,12 +1428,14 @@ a {
 
   .floating-block,
   .title-block-word,
-  .profile-photo-cutout,
   .ref-cover-char,
-  .ref-title-char,
+  .ref-profile-left,
   .ref-countdown-char,
   .ref-gallery-peek,
-  .ref-closing-char {
+  .ref-closing-char,
+  .burst-ring,
+  .burst-spark,
+  .gift-cube-svg {
     animation: none !important;
   }
 
@@ -1269,12 +1453,57 @@ a {
   }
 }
 
+/* ==========================================================================
+   LAYAR LEBAR / DESKTOP
+   ========================================================================== */
 @media (min-width: 640px) {
+  .cover-card {
+    padding: 68px 32px 34px;
+  }
+
+  .ref-cover-char {
+    top: -102px;
+    width: 158px;
+    height: 158px;
+  }
+
   .card {
     padding: 32px;
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .story-card,
+  .gallery-card {
+    padding: 24px;
+  }
+
+  .ref-profile-left {
+    top: -42px;
+    left: -34px;
+    width: 136px;
+    height: 136px;
+  }
+
+  .ref-countdown-char {
+    top: -62px;
+    right: -28px;
+    width: 124px;
+    height: 124px;
+  }
+
+  .ref-gallery-peek {
+    top: -54px;
+    left: -28px;
+    width: 118px;
+    height: 118px;
+  }
+
+  .profile-oval-frame {
+    width: 230px;
+    height: 296px;
+  }
+
+  .ref-closing-char {
+    width: 132px;
+    height: 132px;
   }
 }

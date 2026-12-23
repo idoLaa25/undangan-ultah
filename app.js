@@ -52,7 +52,16 @@
     mapsLink.href = cfg.mapsUrl;
   }
 
-  // Foto Utama Anak (foto/utama.png transparan); sembunyikan jika gagal dimuat
+  // Ayat Al-Qur'an (Doa untuk Anak)
+  const verseBox = document.getElementById("quran-verse-box");
+  if (cfg.quranVerse && cfg.quranVerse.text) {
+    setText("quran-text", cfg.quranVerse.text);
+    setText("quran-source", cfg.quranVerse.source || "");
+  } else if (verseBox) {
+    verseBox.hidden = true;
+  }
+
+  // Foto Utama Anak (bingkai oval); sembunyikan jika gagal dimuat
   const profileStage = document.getElementById("profile-stage");
   const profilePhoto = document.getElementById("profile-photo");
   if (profilePhoto && profileStage) {
@@ -67,7 +76,7 @@
     }
   }
 
-  // Gambar animasi referensi/ref-1.png .. ref-5.png; sembunyikan jika gagal dimuat
+  // Gambar karakter Roblox referensi/ref-1.png .. ref-5.png; sembunyikan jika gagal dimuat
   function bindRefImage(id, src) {
     const el = document.getElementById(id);
     if (!el || !src) return;
@@ -85,8 +94,52 @@
   bindRefImage("ref-gallery", refs.gallery);
   bindRefImage("ref-closing", refs.closing);
 
+  // Cerita Singkat / Momen Kenangan
+  const storySection = document.getElementById("story-section");
+  const storyTimeline = document.getElementById("story-timeline");
+  const storyPhotoWrap = document.getElementById("story-photo-wrap");
+  const storyPhoto = document.getElementById("story-photo");
+
+  if (cfg.story && Array.isArray(cfg.story.items) && cfg.story.items.length > 0) {
+    setText("story-eyebrow", cfg.story.eyebrow || "Cerita Kecil");
+    setText("story-heading", cfg.story.title || "Perjalanan Menuju 6 Tahun");
+
+    if (storyPhoto && storyPhotoWrap) {
+      if (cfg.story.photo) {
+        storyPhoto.src = cfg.story.photo;
+        storyPhoto.alt = cfg.story.photoCaption || "Momen kenangan";
+        storyPhoto.onerror = function () {
+          storyPhotoWrap.hidden = true;
+        };
+      } else {
+        storyPhotoWrap.hidden = true;
+      }
+    }
+
+    if (storyTimeline) {
+      cfg.story.items.forEach(function (item) {
+        const article = document.createElement("article");
+        article.className = "story-item";
+
+        const heading = document.createElement("h3");
+        heading.className = "story-item-heading";
+        heading.textContent = item.heading || "";
+
+        const text = document.createElement("p");
+        text.className = "story-item-text";
+        text.textContent = item.text || "";
+
+        article.appendChild(heading);
+        article.appendChild(text);
+        storyTimeline.appendChild(article);
+      });
+    }
+  } else if (storySection) {
+    storySection.hidden = true;
+  }
+
   // =========================================================================
-  // 3. CONFETTI RINGAN (CANVAS)
+  // 3. CONFETTI / LEDAKAN MERCON RINGAN (CANVAS)
   // =========================================================================
   const confettiCanvas = document.getElementById("confetti-canvas");
   const ctx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
@@ -110,16 +163,16 @@
 
     for (let i = 0; i < total; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 6;
+      const speed = 3 + Math.random() * 7;
       particles.push({
         x: cx,
         y: cy,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3,
-        size: 6 + Math.random() * 5,
+        vy: Math.sin(angle) * speed - 3.5,
+        size: 6 + Math.random() * 6,
         color: colors[i % colors.length],
         life: 1,
-        decay: 0.015 + Math.random() * 0.01
+        decay: 0.014 + Math.random() * 0.01
       });
     }
 
@@ -242,7 +295,6 @@
           updateMusicButton();
         })
         .catch(function () {
-          // Jika pemutaran file gagal, tetap izinkan tombol musik mencoba ulang atau memakai synth
           isMusicPlaying = false;
           updateMusicButton();
         });
@@ -290,11 +342,12 @@
   }
 
   // =========================================================================
-  // 5. BUKA UNDANGAN (KADO KUBUS TERBUKA -> KONTEN)
+  // 5. BUKA UNDANGAN (KADO KUBUS + LEDAKAN MERCON -> KONTEN)
   // =========================================================================
   const coverEl = document.getElementById("cover");
   const mainEl = document.getElementById("main-content");
   const openBtn = document.getElementById("open-invitation-btn");
+  const giftCubeWrap = document.getElementById("gift-cube-wrap");
 
   function revealInvitation() {
     if (!coverEl || !mainEl) return;
@@ -309,13 +362,22 @@
     }
 
     coverEl.classList.add("is-opening");
+
+    // Ledakan mercon confetti tepat dari tengah kado
+    if (giftCubeWrap) {
+      const rect = giftCubeWrap.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.42, 72);
+    } else {
+      launchConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 72);
+    }
+
     setTimeout(function () {
       coverEl.classList.add("is-hidden");
       mainEl.classList.remove("is-hidden");
       if (musicFab) musicFab.classList.remove("is-hidden");
       window.scrollTo({ top: 0, behavior: "auto" });
       observeReveals();
-      launchConfetti(window.innerWidth / 2, window.innerHeight * 0.3, 40);
+      launchConfetti(window.innerWidth / 2, window.innerHeight * 0.28, 44);
     }, 680);
   }
 
@@ -516,7 +578,7 @@
   }
 
   // =========================================================================
-  // 9. GALERI (4 FOTO, STAGGERED REVEAL) + LIGHTBOX GESER & TUTUP
+  // 9. GALERI KOLASE + LIGHTBOX GESER & TUTUP
   // =========================================================================
   const galleryGrid = document.getElementById("gallery-grid");
   const gallerySection = document.getElementById("gallery-section");
@@ -569,7 +631,6 @@
       const itemRecord = { src: item.src, caption: item.caption || "" };
       loadedGalleryItems.push(itemRecord);
 
-      // Sembunyikan kartu jika satu foto gagal dimuat
       img.onerror = function () {
         btn.hidden = true;
         const removeIdx = loadedGalleryItems.indexOf(itemRecord);
